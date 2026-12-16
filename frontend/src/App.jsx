@@ -4,7 +4,11 @@ import HealthCard from "./components/HealthCard.jsx";
 import ScheduleTimeline from "./components/ScheduleTimeline.jsx";
 import ModifyBar from "./components/ModifyBar.jsx";
 import { detectHealth } from "./health.js";
-import { generateSchedule, reviseSchedule } from "./api.js";
+import {
+  generateSchedule,
+  reviseSchedule,
+  getScheduleSummary
+} from "./api.js";
 
 // Stage mirrors where the LangGraph agent currently is:
 // "profile" -> user_profile_node / detect_health
@@ -18,7 +22,7 @@ export default function App() {
   const [schedule, setSchedule] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-
+  const [summary, setSummary] = useState(null);
   async function handleProfileSubmit(submittedProfile) {
     setError(null);
     setLoading(true);
@@ -54,7 +58,14 @@ export default function App() {
       setLoading(false);
     }
   }
-
+  async function handleSummary() {
+  try {
+    const result = await getScheduleSummary(schedule);
+    setSummary(result);
+  } catch (err) {
+    setError("Could not generate schedule summary.");
+  }
+}
   return (
     <div className="page">
       <header className="page__header">
@@ -78,6 +89,20 @@ export default function App() {
           ) : (
             <ScheduleTimeline schedule={schedule} />
           )}
+          <div className="summary-section">
+  <button onClick={handleSummary}>
+    Generate Daily Summary
+  </button>
+
+  {summary && (
+    <div className="summary-card">
+      <h2>Daily Schedule Summary</h2>
+      <p>Total Tasks: {summary.total_tasks}</p>
+      <p>Total Hours: {summary.total_hours}</p>
+      <p>Longest Task: {summary.longest_task}</p>
+    </div>
+  )}
+</div>
           <ModifyBar onSubmit={handleModify} submitting={loading} />
         </section>
       )}

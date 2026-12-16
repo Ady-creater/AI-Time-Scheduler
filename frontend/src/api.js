@@ -33,3 +33,7 @@ export function generateSchedule(profile, health) {
 export function reviseSchedule(message, schedule) {
   return postJSON("/api/modify", { message, schedule });
 }
+// Get daily schedule summary
+export function getScheduleSummary(schedule) {
+  return postJSON("/api/summary", { schedule });
+}
