@@ -44,9 +44,6 @@ Create `backend/.env` and set the model credential:
 HF_TOKEN=your_hugging_face_token
 ```
 
-Keep credentials out of source control. The backend loads this file when
-started with `backend/` as its working directory.
-
 ## Run locally
 
 Start the backend in one terminal:
