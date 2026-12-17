@@ -13,6 +13,7 @@ langgraph
 google-adk
 fastapi
 uvicorn
+<<<<<<< HEAD
 sqlalchemy
 psycopg2-binary
 PyJWT
@@ -20,3 +21,6 @@ pwdlib[argon2]
 python-multipart
 Authlib
 httpx
+=======
+langchain-huggingface
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed

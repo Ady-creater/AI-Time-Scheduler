@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 import models
 import schemas
 from agent_logic import create_schedule_node, revise_schedule_node
+<<<<<<< HEAD
 from auth import (
     GOOGLE_AUTH_URL,
     GOOGLE_TOKEN_URL,
@@ -32,6 +33,11 @@ from auth import (
 from database import get_db, init_db
 from schedule_summary import calculate_schedule_summary
 
+=======
+from schedule_summary import calculate_schedule_summary
+api = FastAPI()
+api.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -506,6 +512,7 @@ def modify(
         "profile": profile_dict,
     }
     state = revise_schedule_node(state)
+<<<<<<< HEAD
     revised = state.get("schedule") or []
     return _replace_user_schedule(db, current_user.id, revised)
 
@@ -527,3 +534,13 @@ def get_schedule_summary(
         schedule_data = _serialize_schedule_rows(rows)
 
     return calculate_schedule_summary(schedule_data)
+=======
+    return state["schedule"]
+@api.post("/api/summary")
+def get_schedule_summary(body: dict):
+    schedule = body.get("schedule", [])
+
+    summary = calculate_schedule_summary(schedule)
+
+    return summary
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed

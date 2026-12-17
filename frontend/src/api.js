@@ -131,7 +131,11 @@ export function generateSchedule(profile, health) {
 export function reviseSchedule(message, schedule) {
   return postJSON("/api/modify", { message, schedule });
 }
+<<<<<<< HEAD
 
+=======
+// Get daily schedule summary
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed
 export function getScheduleSummary(schedule) {
   return postJSON("/api/summary", { schedule });
 }

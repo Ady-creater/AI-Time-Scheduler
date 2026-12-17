@@ -7,6 +7,7 @@ import ModifyBar from "./components/ModifyBar.jsx";
 import { detectHealth } from "./health.js";
 import {
   generateSchedule,
+<<<<<<< HEAD
   getAccessToken,
   getCurrentUser,
   getSavedProfile,
@@ -14,6 +15,10 @@ import {
   getScheduleSummary,
   logoutUser,
   reviseSchedule,
+=======
+  reviseSchedule,
+  getScheduleSummary
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed
 } from "./api.js";
 
 const STAGES = { PROFILE: "profile", SCHEDULE: "schedule" };
@@ -28,6 +33,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [summary, setSummary] = useState(null);
+<<<<<<< HEAD
 
   async function loadAuthenticatedState() {
     setError(null);
@@ -80,6 +86,8 @@ export default function App() {
     setError(null);
   }
 
+=======
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed
   async function handleProfileSubmit(submittedProfile) {
     setError(null);
     setSummary(null);
@@ -127,6 +135,7 @@ export default function App() {
       setLoading(false);
     }
   }
+<<<<<<< HEAD
 
   async function handleSummary() {
     setError(null);
@@ -143,6 +152,16 @@ export default function App() {
     }
   }
 
+=======
+  async function handleSummary() {
+  try {
+    const result = await getScheduleSummary(schedule);
+    setSummary(result);
+  } catch (err) {
+    setError("Could not generate schedule summary.");
+  }
+}
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed
   return (
     <div className="page">
       <header className="page__header">
@@ -198,6 +217,7 @@ export default function App() {
             <ScheduleTimeline schedule={schedule} />
           )}
           <div className="summary-section">
+<<<<<<< HEAD
             <button
               type="button"
               className="btn-secondary"
@@ -215,6 +235,21 @@ export default function App() {
               </div>
             )}
           </div>
+=======
+  <button onClick={handleSummary}>
+    Generate Daily Summary
+  </button>
+
+  {summary && (
+    <div className="summary-card">
+      <h2>Daily Schedule Summary</h2>
+      <p>Total Tasks: {summary.total_tasks}</p>
+      <p>Total Hours: {summary.total_hours}</p>
+      <p>Longest Task: {summary.longest_task}</p>
+    </div>
+  )}
+</div>
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed
           <ModifyBar onSubmit={handleModify} submitting={loading} />
         </section>
       )}

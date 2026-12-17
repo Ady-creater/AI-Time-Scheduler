@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed
 def calculate_schedule_summary(schedule):
     """Generate a summary of the daily schedule."""
 
@@ -30,4 +34,8 @@ def calculate_schedule_summary(schedule):
         "total_hours": round(total_hours, 2),
         "longest_task": longest_task,
         "longest_duration": longest_duration
+<<<<<<< HEAD
     }
+=======
+    }
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed

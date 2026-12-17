@@ -36,6 +36,7 @@ requirements.txt       Python dependencies
 
 ## Requirements
 
+Before setting up Daybook, make sure you have the following installed or available:
 - Python 3.10 or later
 - Node.js and npm
 - PostgreSQL (running locally or accessible via `DATABASE_URL`)
@@ -79,10 +80,13 @@ GOOGLE_REDIRECT_URI="http://localhost:8000/api/auth/google/callback"
 FRONTEND_URL="http://localhost:5173"
 ```
 
+<<<<<<< HEAD
 Keep credentials out of source control. `backend/config.py` and
 `backend/agent_logic.py` load `backend/.env` automatically regardless of the
 working directory.
 
+=======
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed
 ## Run locally
 
 Start the backend in one terminal:
@@ -99,6 +103,7 @@ cd frontend
 npm install
 npm run dev
 ```
+Keep both terminal sessions running while using the application.
 
 The frontend defaults to `http://localhost:8000`. To point it at another backend
 URL, set `VITE_API_BASE` in the frontend environment:
@@ -134,7 +139,28 @@ VITE_API_BASE=http://localhost:8000
   repeatable for 21 days rather than as a 21-day multi-date calendar.
 - Health status is calculated in the frontend and shown as guidance, not as a
   medical diagnosis.
+<<<<<<< HEAD
 - The React frontend currently provides username/email + password sign-in and
   registration; Google OAuth2 is available on the backend when configured.
 - Older interactive terminal helpers in `backend/agent_logic.py` (such as
   `user_profile_node` and `schedule_tool`) are not used by the HTTP endpoints.
+=======
+- The agent's prompt and API behavior are evolving; some older interactive
+  graph functions still use terminal input and are not used by the HTTP
+
+## Reporting Issues
+
+  If you find a bug or face a problem while using Daybook, please "open an issue" (https://github.com/Ady-creater/AI-Time-Scheduler/issues).
+
+When reporting a problem, include:
+
+- What you were trying to do.
+- What happened.
+- Any error message you received.
+  endpoints.
+
+
+## Backend & Database
+- Database integration and API health checks configured with FastAPI and PostgreSQL (Neon).
+- Environment variables (`.env`) kept private and excluded from the repository.
+>>>>>>> e6f5cfc99c4a1143b6a364a6c25fa01a451ecbed
