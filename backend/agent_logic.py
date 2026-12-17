@@ -1,30 +1,25 @@
 # Langgraph code
 
-import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
-from langchain_core.messages import HumanMessage
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.output_parsers import JsonOutputParser
 from langgraph.checkpoint.memory import MemorySaver
-from langgraph.prebuilt import ToolNode
 from langgraph.graph import StateGraph, START, END
 from typing import Optional, TypedDict, List
 from langchain_core.runnables import RunnableConfig
-from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
-from langchain.tools import tool
-from IPython.display import display, Markdown
-from datetime import datetime
-from langchain.agents import create_agent
 import os
 import json
+from pathlib import Path
 from dotenv import load_dotenv
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
-llm = HuggingFaceEndpoint(
-    model="Qwen/Qwen2.5-72B-Instruct",
-    task="conversational",
-    huggingfacehub_api_token=os.getenv("HF_TOKEN"),
+
+model = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    google_api_key=os.getenv("GOOGLE_API_KEY"),
+    temperature=0.3
 )
-model = ChatHuggingFace(llm=llm)
+
 memory = MemorySaver()
 output_parser = JsonOutputParser()
 format_instructions = output_parser.get_format_instructions()

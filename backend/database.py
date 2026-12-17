@@ -1,18 +1,43 @@
-# Connection logic
+"""PostgreSQL database connection and session management."""
 
+from collections.abc import Generator
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
-import os
-DATABASE_URL = "postgresql://adyuser:134424@localhost/time_manager"
+from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from config import settings
 
-engine = create_engine(DATABASE_URL, echo=True)
+DATABASE_URL = settings.database_url
+
+engine_kwargs: dict = {"pool_pre_ping": True}
+if DATABASE_URL.startswith("sqlite"):
+    engine_kwargs["connect_args"] = {"check_same_thread": False}
+
+engine = create_engine(DATABASE_URL, **engine_kwargs)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
 
-def get_db():
+
+class Base(DeclarativeBase):
+    """Base class for all SQLAlchemy ORM models."""
+
+
+def get_db() -> Generator[Session, None, None]:
+    """Yield a SQLAlchemy database session per request."""
     db = SessionLocal()
     try:
         yield db
     finally:
         db.close()
+
+
+def init_db() -> None:
+    """Create database tables if they do not exist."""
+    import models  # noqa: F401 - ensure models are registered on Base.metadata
+
+    Base.metadata.create_all(bind=engine)
+
+
+
+def init_db() -> None:
+    """Create database tables if they do not exist."""
+    import models  # noqa: F401 - ensure models are registered on Base.metadata
+
+    Base.metadata.create_all(bind=engine)

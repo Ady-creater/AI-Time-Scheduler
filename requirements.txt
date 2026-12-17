@@ -1,5 +1,7 @@
 pandas
 pydantic
+pydantic-settings
+email-validator
 asyncio
 google-api-python-client
 python-dotenv
@@ -9,3 +11,12 @@ langchain
 langchain-google-genai
 langgraph
 google-adk
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+PyJWT
+pwdlib[argon2]
+python-multipart
+Authlib
+httpx
