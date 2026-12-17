@@ -80,3 +80,8 @@ currently returns the generated or revised schedule directly as a JSON array.
 - The agent's prompt and API behavior are evolving; some older interactive
   graph functions still use terminal input and are not used by the HTTP
   endpoints.
+
+
+## Backend & Database
+- Database integration and API health checks configured with FastAPI and PostgreSQL (Neon).
+- Environment variables (`.env`) kept private and excluded from the repository.
