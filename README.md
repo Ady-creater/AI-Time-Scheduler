@@ -79,6 +79,16 @@ currently returns the generated or revised schedule directly as a JSON array.
   medical diagnosis.
 - The agent's prompt and API behavior are evolving; some older interactive
   graph functions still use terminal input and are not used by the HTTP
+
+## Reporting Issues
+
+  If you find a bug or face a problem while using Daybook, please "open an issue" (https://github.com/Ady-creater/AI-Time-Scheduler/issues).
+
+When reporting a problem, include:
+
+- What you were trying to do.
+- What happened.
+- Any error message you received.
   endpoints.
 
 
