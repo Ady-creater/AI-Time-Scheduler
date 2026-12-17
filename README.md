@@ -25,6 +25,7 @@ requirements.txt   Python dependencies
 
 ## Requirements
 
+Before setting up Daybook, make sure you have the following installed or available:
 - Python 3.10 or later
 - Node.js and npm
 - A Hugging Face access token with access to the configured model
