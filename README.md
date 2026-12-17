@@ -61,6 +61,7 @@ cd frontend
 npm install
 npm run dev
 ```
+Keep both terminal sessions running while using the application.
 
 The frontend defaults to `http://localhost:8000`. To use another backend URL,
 set `VITE_API_BASE` in the frontend environment, for example:
